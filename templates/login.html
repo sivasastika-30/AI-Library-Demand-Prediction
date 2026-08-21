@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Library - Login</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="center">
+<div class="card login">
+<h1>📚 AI Library</h1>
+<p>Book Demand Prediction System</p>
+<form method="POST">
+<input name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<select name="role"><option value="student">Student</option><option value="librarian">Librarian</option></select>
+<button>Login</button>
+</form>
+<div class="demo"><b>Demo:</b><br>Student → student / student123<br>Librarian → librarian / librarian123</div>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<p class="error">{{m}}</p>{% endfor %}{% endwith %}
+</div>
+</body></html>

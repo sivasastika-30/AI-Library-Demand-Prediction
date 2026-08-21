@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><title>Student Dashboard</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><h2>📚 Student Dashboard</h2><a href="/logout">Logout</a></header>
+<main>
+<h3>Welcome, {{session.username}}</h3>
+<div class="grid">
+{% for b in books %}
+<div class="book">
+<h3>{{b.title}}</h3><p>{{b.author}}</p><span>{{b.category}}</span>
+<p>Available copies: <b>{{b.copies}}</b></p>
+<form method="POST" action="/borrow/{{b.id}}"><button {% if b.copies==0 %}disabled{% endif %}>Borrow Book</button></form>
+</div>
+{% endfor %}
+</div>
+<h3>My Borrowing History</h3>
+<table><tr><th>Book</th><th>Date</th><th>Return</th></tr>
+{% for r in my %}<tr><td>{{r.title}}</td><td>{{r.borrow_date}}</td><td>{{r.return_date or 'Not returned'}}</td></tr>{% endfor %}
+</table>
+</main>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><title>Librarian Dashboard</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><h2>📊 AI Librarian Dashboard</h2><a href="/logout">Logout</a></header>
+<main>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="success">{{m}}</div>{% endfor %}{% endwith %}
+
+<section class="panel">
+<h3>➕ Add New Book</h3>
+<form class="formgrid" method="POST" action="/add_book">
+<input name="title" placeholder="Book title" required>
+<input name="author" placeholder="Author" required>
+<input name="category" placeholder="Category" required>
+<input type="number" name="copies" placeholder="Copies" min="0" required>
+<input type="number" name="borrowings" placeholder="Current borrowings" min="0" required>
+<input type="number" name="previous_demand" placeholder="Previous month demand" min="0" required>
+<button>Add Book</button>
+</form>
+</section>
+
+<h3>🤖 AI Demand Prediction</h3>
+<table><tr><th>Book</th><th>Copies</th><th>Borrowings</th><th>Previous Demand</th><th>AI Action</th></tr>
+{% for b in books %}
+<tr><td>{{b.title}}</td><td>{{b.copies}}</td><td>{{b.borrowings}}</td><td>{{b.previous_demand}}</td>
+<td><form method="POST" action="/predict/{{b.id}}"><button>Predict Demand</button></form></td></tr>
+{% endfor %}</table>
+
+<h3>📈 Prediction History</h3>
+<table><tr><th>Book</th><th>Demand</th><th>Recommended Copies</th><th>Date</th></tr>
+{% for p in predictions %}
+<tr><td>{{p.title}}</td><td><b>{{p.predicted_demand}}</b></td><td>{{p.recommended_copies}}</td><td>{{p.created_at}}</td></tr>
+{% endfor %}</table>
+
+<h3>📖 Borrowing Records</h3>
+<table><tr><th>Student</th><th>Book</th><th>Borrow Date</th></tr>
+{% for r in borrowings %}<tr><td>{{r.student}}</td><td>{{r.title}}</td><td>{{r.borrow_date}}</td></tr>{% endfor %}</table>
+</main>
+</body></html>
